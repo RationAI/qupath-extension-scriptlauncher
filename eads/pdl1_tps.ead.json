@@ -1,9 +1,9 @@
 {
     "$schema": "https://gitlab.com/empaia/integration/definitions/-/raw/main/ead/ead-schema.v3.json",
-    "name": "PD-L1 Score Estimate",
-    "name_short": "PDL1Est",
+    "name": "PD-L1 Score",
+    "name_short": "PDL1 Score",
     "namespace": "org.empaia.rationai.qupath_pdl1_tps_01.v3.0",
-    "description": "Estimates the PD-L1 Tumor Proportion Score inside a drawn region of a PD-L1 IHC slide, using the IGNITE PD-L1 cell detection model (trained on NSCLC, weights CC BY-NC-SA 4.0). Use on PD-L1 IHC only. Not a clinical TPS.",
+    "description": "Estimates the PD-L1 Tumor Proportion Score (TPS) in a region you draw on a PD-L1 IHC slide of non-small cell lung cancer. Each detected tumor cell is marked as PD-L1 positive or negative, and the score is the percentage of positive tumor cells. For research use only, not for diagnosis.",
     "classes": {},
     "configuration": {
         "global": {
