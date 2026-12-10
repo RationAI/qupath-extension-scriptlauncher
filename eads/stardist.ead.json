@@ -1,0 +1,71 @@
+{
+    "$schema": "https://gitlab.com/empaia/integration/definitions/-/raw/main/ead/ead-schema.v3.json",
+    "name": "StarDist",
+    "name_short": "StarDist",
+    "namespace": "org.empaia.rationai.qupath_extension_script_launcher_01_configured.v3.0",
+    "description": "Detects cell nuclei in the region you draw on an H&E slide and reports how many were found. For research use only, not for diagnosis.",
+    "classes": {},
+    "io": {
+        "slide": {
+            "type": "wsi"
+        },
+        "script": {
+            "type": "string"
+        },
+        "input_roi": {
+            "type": "rectangle",
+            "reference": "io.slide"
+        },
+        "output_annotations": {
+            "type": "collection",
+            "items": {
+                "type": "polygon",
+                "reference": "io.slide"
+            }
+        },
+        "output_values": {
+            "type": "collection",
+            "items": {
+                "type": "float"
+            }
+        },
+        "threshold": {
+            "type": "float"
+        },
+        "pixel_size": {
+            "type": "float"
+        },
+        "cell_expansion": {
+            "type": "float"
+        },
+        "tile_size": {
+            "type": "integer"
+        }
+    },
+    "modes": {
+        "standalone": {
+            "inputs": [
+                "slide",
+                "script",
+                "input_roi",
+                "threshold",
+                "pixel_size",
+                "cell_expansion",
+                "tile_size"
+            ],
+            "outputs": [
+                "output_annotations",
+                "output_values"
+            ]
+        }
+    },
+    "configuration": {
+        "global": {
+            "aigopath_viewer": {
+                "type": "string",
+                "optional": true,
+                "description": "Viewer config (aigopath_viewer V2, JSON): default values and visibility of the job inputs"
+            }
+        }
+    }
+}
