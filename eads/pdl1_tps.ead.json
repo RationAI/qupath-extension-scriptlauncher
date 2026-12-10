@@ -7,9 +7,11 @@
     "classes": {},
     "configuration": {
         "global": {
-            "script": { "type": "string" },
-            "conf_threshold": { "type": "float" },
-            "iou_threshold": { "type": "float" }
+            "aigopath_viewer": {
+                "type": "string",
+                "optional": true,
+                "description": "Viewer config (aigopath_viewer V2, JSON): default values and visibility of the job inputs"
+            }
         }
     },
     "io": {
